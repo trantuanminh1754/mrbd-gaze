@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- MRBD required metadata -->
+  <meta name="description" content="Turn your head to aim, tap to select.">
+  <meta name="mrbd-web-app-capable" content="yes">
+
+  <!-- Fixed viewport, no zoom -->
+  <meta name="viewport" content="width=600, height=600, initial-scale=1.0, user-scalable=no">
+
+  <link rel="icon" href="assets/icon-96.png" sizes="96x96">
+
+  <title>Gaze Menu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="stage">
+
+    <!-- Parallax background dots — purely decorative, reinforces that the
+         world is moving under your head rather than the cursor moving. -->
+    <div id="bg-field"></div>
+
+    <!-- Button grid lives in "world space" and is repositioned every frame
+         based on head orientation. -->
+    <div id="world"></div>
+
+    <!-- Fixed center reticle — this never moves. Your head moves the menu
+         under it, not the other way around. -->
+    <div id="reticle">
+      <div id="reticle-dot"></div>
+      <div id="reticle-ring"></div>
+    </div>
+
+    <div id="status">Turn your head to look around</div>
+
+    <!-- Calibration gate: sensor permission must start from a user gesture -->
+    <div id="start-overlay">
+      <button id="btn-start" class="focusable">Start</button>
+      <p>Look forward, then press Start to calibrate.</p>
+    </div>
+
+    <button id="btn-recenter" class="focusable pinned">⟳</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

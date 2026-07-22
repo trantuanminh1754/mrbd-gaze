@@ -1,0 +1,186 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 600px;
+  height: 600px;
+  overflow: hidden;
+  background: #000;
+  font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+#stage {
+  position: relative;
+  width: 600px;
+  height: 600px;
+  background: #000;
+}
+
+/* --- Background parallax field --- */
+
+#bg-field {
+  position: absolute;
+  inset: 0;
+}
+
+.bg-dot {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(0, 212, 255, 0.35);
+  will-change: transform;
+}
+
+/* --- World: holds the buttons, repositioned every frame --- */
+
+#world {
+  position: absolute;
+  inset: 0;
+}
+
+.menu-btn {
+  position: absolute;
+  width: 108px;
+  height: 108px;
+  margin: -54px 0 0 -54px; /* center on its own x,y */
+  border-radius: 24px;
+  background: rgba(0, 0, 0, 0.55);
+  border: 2px solid rgba(0, 212, 255, 0.3);
+  color: #eafcff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  will-change: transform, opacity;
+  transition: border-color 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+
+.menu-btn .icon {
+  font-size: 34px;
+  line-height: 1;
+}
+
+.menu-btn.focused {
+  border-color: #00d4ff;
+  background: rgba(0, 212, 255, 0.16);
+  box-shadow: 0 0 26px rgba(0, 212, 255, 0.55);
+}
+
+.menu-btn.selected {
+  border-color: #7bff9e;
+  box-shadow: 0 0 30px rgba(123, 255, 158, 0.7);
+}
+
+/* --- Fixed center reticle --- */
+
+#reticle {
+  position: absolute;
+  top: 300px;
+  left: 300px;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+#reticle-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: #00d4ff;
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.9);
+}
+
+#reticle-ring {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 212, 255, 0.35);
+  transition: transform 120ms ease, border-color 120ms ease;
+}
+
+#reticle-ring.armed {
+  border-color: #7bff9e;
+  transform: scale(1.3);
+}
+
+/* --- Status line --- */
+
+#status {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #7be9ff;
+  font-size: 16px;
+  font-weight: 600;
+  text-shadow: 0 0 10px rgba(123, 233, 255, 0.6);
+  pointer-events: none;
+}
+
+/* --- Start / calibration overlay --- */
+
+#start-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 10;
+}
+
+#start-overlay p {
+  color: #b8f4ff;
+  font-size: 15px;
+  max-width: 320px;
+  text-align: center;
+}
+
+#start-overlay.hidden {
+  display: none;
+}
+
+/* --- Shared focusable style --- */
+
+.focusable {
+  background: rgba(0, 0, 0, 0.4);
+  color: #eafcff;
+  border: 2px solid rgba(0, 212, 255, 0.35);
+  border-radius: 999px;
+  padding: 14px 28px;
+  font-size: 20px;
+  min-height: 88px;
+  min-width: 88px;
+}
+
+.focusable:focus {
+  outline: none;
+  border-color: #00d4ff;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.55);
+  background: rgba(0, 212, 255, 0.12);
+}
+
+.pinned {
+  position: absolute;
+  bottom: 18px;
+  right: 18px;
+  min-height: 56px;
+  min-width: 56px;
+  padding: 0;
+  font-size: 22px;
+  z-index: 5;
+}
